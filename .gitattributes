@@ -1,0 +1,2 @@
+* text=auto eol=lf
+tasks/01_rmsnorm_int8/** -text
