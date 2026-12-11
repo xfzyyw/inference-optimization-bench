@@ -1,0 +1,82 @@
+{
+  "name": "VLM 视觉 Patch Merger",
+  "source": "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/qwen2_vl/modeling_qwen2_vl.py",
+  "contract": "`run(x, gamma, beta, w1, b1, w2, b2)`。x:[4G,C]，gamma/beta:[C]，w1:[4C,4C]、b1:[4C]，w2:[O,4C]、b2:[O]，均为 FP32。逐 patch 做带仿射的 LayerNorm（eps=1e-6），每连续四个已排序 patch 拼成一行，再做 Linear→精确 GELU→Linear，返回 FP32 [G,O] 单元素元组。计算结构取自 Qwen2-VL，通道宽度为试制缩尺。",
+  "inputs": {
+    "x": {
+      "shape": [
+        "4G",
+        "C"
+      ],
+      "dtype": "float32"
+    },
+    "gamma": {
+      "shape": [
+        "C"
+      ],
+      "dtype": "float32"
+    },
+    "beta": {
+      "shape": [
+        "C"
+      ],
+      "dtype": "float32"
+    },
+    "w1": {
+      "shape": [
+        "4C",
+        "4C"
+      ],
+      "dtype": "float32"
+    },
+    "b1": {
+      "shape": [
+        "4C"
+      ],
+      "dtype": "float32"
+    },
+    "w2": {
+      "shape": [
+        "O",
+        "4C"
+      ],
+      "dtype": "float32"
+    },
+    "b2": {
+      "shape": [
+        "O"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "out": {
+      "shape": [
+        "G",
+        "O"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "input_order": [
+    "x",
+    "gamma",
+    "beta",
+    "w1",
+    "b1",
+    "w2",
+    "b2"
+  ],
+  "output_order": [
+    "out"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 0.0001
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

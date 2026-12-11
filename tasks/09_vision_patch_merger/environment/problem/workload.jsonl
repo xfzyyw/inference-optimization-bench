@@ -1,0 +1,8 @@
+{"id": "w01", "split": "dev", "group": "few-patches", "groups": 1, "channels": 24, "out_width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w02", "split": "holdout-preview", "group": "few-patches", "groups": 4, "channels": 32, "out_width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w03", "split": "dev", "group": "few-patches", "groups": 9, "channels": 48, "out_width": 96, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w04", "split": "holdout-preview", "group": "few-patches", "groups": 16, "channels": 64, "out_width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w05", "split": "dev", "group": "many-patches", "groups": 24, "channels": 48, "out_width": 96, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w06", "split": "holdout-preview", "group": "many-patches", "groups": 45, "channels": 64, "out_width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w07", "split": "dev", "group": "many-patches", "groups": 64, "channels": 80, "out_width": 160, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w08", "split": "holdout-preview", "group": "many-patches", "groups": 128, "channels": 96, "out_width": 192, "provenance": "synthetic fixture shaped around the linked upstream operation"}

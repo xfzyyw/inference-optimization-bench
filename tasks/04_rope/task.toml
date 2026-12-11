@@ -1,0 +1,8 @@
+version = "cpu-gpu-pilot-v0.1"
+instance_id = "04_rope"
+workload_count = 8
+source = "https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/model_executor/layers/rotary_embedding/base.py"
+verifier = "../../tools/judge.py"
+correctness_rounds = 10
+warmup_iterations = 3
+measurement_iterations = 10

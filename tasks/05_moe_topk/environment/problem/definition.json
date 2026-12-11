@@ -1,0 +1,46 @@
+{
+  "name": "MoE Top-4 路由与归一化",
+  "source": "https://docs.vllm.ai/en/v0.11.0/api/vllm/model_executor/layers/fused_moe/fused_moe.html",
+  "contract": "`run(logits)` 输入 FP32 [T,E]，E≥4，行内有限且互异，幅度不超过 80。返回 `(weights, ids)`，两者均为 [T,4]，按 logit 降序。ids 为 INT64，weights 为四个入选 logit 的 FP32 softmax。本题采用固定 Top-4，无路由偏置、专家分组或负载调度。",
+  "inputs": {
+    "logits": {
+      "shape": [
+        "T",
+        "E"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "weights": {
+      "shape": [
+        "T",
+        4
+      ],
+      "dtype": "float32"
+    },
+    "ids": {
+      "shape": [
+        "T",
+        4
+      ],
+      "dtype": "int64"
+    }
+  },
+  "input_order": [
+    "logits"
+  ],
+  "output_order": [
+    "weights",
+    "ids"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 2e-06,
+    "atol": 2e-07
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

@@ -11,14 +11,22 @@ import torch
 
 
 ROOT = Path(__file__).resolve().parents[1]
-TASKS = ("02_swiglu", "03_paged_kv_write")
+TASKS = (
+    "02_swiglu", "03_paged_kv_write", "04_rope", "05_moe_topk",
+    "06_causal_prefill", "07_gqa_decode", "08_moe_combine",
+    "09_vision_patch_merger", "10_action_time_mlp",
+)
 
 
-def load_run(path):
+def load_function(path, name):
     spec = importlib.util.spec_from_file_location("submission", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
-    return module.run
+    return getattr(module, name)
+
+
+def load_run(path):
+    return load_function(path, "run")
 
 
 def fixture(task, row, rng, device):
@@ -52,13 +60,14 @@ def check(task, candidate, reference, args, tolerance):
     expected, actual = reference(*expected_args), candidate(*actual_args)
     if not isinstance(actual, tuple) or len(actual) != len(expected):
         return "return contract mismatch"
-    input_count = 1 if task == TASKS[0] else 3
+    input_count = 3 if task == "03_paged_kv_write" else len(args)
     if any(not torch.equal(x, y) for x, y in zip(args[:input_count], actual_args[:input_count])):
         return "unexpected input mutation"
     for got, want in zip(actual + actual_args[input_count:], expected + expected_args[input_count:]):
         if not torch.is_tensor(got) or (got.shape, got.dtype, got.device) != (want.shape, want.dtype, want.device):
             return "shape, dtype or device mismatch"
-        if not torch.allclose(got, want, **tolerance):
+        equal = torch.allclose(got, want, **tolerance) if want.is_floating_point() else torch.equal(got, want)
+        if not equal:
             return "output or cache contents mismatch"
     return None
 
@@ -81,19 +90,28 @@ def measure_pair(baseline, candidate, args, device):
 
 
 @torch.no_grad()
-def evaluate(task, candidate_path, device, seed):
+def evaluate(task, candidate_path, device, seed, split="all"):
     directory = ROOT / "tasks" / task / "environment/problem"
     spec = json.loads((directory / "definition.json").read_text(encoding="utf-8"))
     workloads = [json.loads(line) for line in (directory / "workload.jsonl").read_text().splitlines()]
+    selected = [(i, row) for i, row in enumerate(workloads) if split == "all" or row.get("split") == split]
+    if not selected:
+        raise ValueError(f"No {split!r} workloads for {task}; choose --split all")
     reference = load_run(directory / "reference.py")
     baseline = load_run(directory / "baseline.py")
     candidate = load_run(candidate_path)
+    fixture_path = directory / "fixture.py"
+    if fixture_path.is_file():
+        make_inputs = load_function(fixture_path, "make_inputs")
+    else:
+        def make_inputs(row, rng, device):
+            return fixture(task, row, rng, device)
     rows = []
-    for i, row in enumerate(workloads):
+    for i, row in selected:
         failures = []
         for round_index in range(10):
             rng = torch.Generator().manual_seed(seed + i * 100 + round_index)
-            args = fixture(task, row, rng, device)
+            args = make_inputs(row, rng, device)
             baseline_error = check(task, baseline, reference, args, spec["tolerance"])
             if baseline_error:
                 raise RuntimeError(f"Baseline failed {row['id']}: {baseline_error}")
@@ -107,15 +125,17 @@ def evaluate(task, candidate_path, device, seed):
               "passed": passed, "total": len(rows) * 10, "reward": 0.0}
     if device == "cuda":
         report["gpu"] = torch.cuda.get_device_name()
+    if split != "all":
+        report["split"] = split
     if passed != report["total"]:
         return report
-    for i, row in enumerate(rows):
-        args = fixture(task, row, torch.Generator().manual_seed(seed + i * 100 + 99), device)
+    for (i, _), row in zip(selected, rows):
+        args = make_inputs(row, torch.Generator().manual_seed(seed + i * 100 + 99), device)
         base, cand = measure_pair(baseline, candidate, args, device)
         row.update(baseline_us=statistics.median(base), candidate_us=statistics.median(cand),
                    baseline_samples_us=base, candidate_samples_us=cand)
     report["groups"] = {}
-    for group in ("all", "decode-sized", "prefill-sized"):
+    for group in ("all", *sorted({row["group"] for row in rows})):
         members = [row for row in rows if group in ("all", row["group"])]
         tb = sum(row["baseline_us"] for row in members)
         tc = sum(row["candidate_us"] for row in members)
@@ -131,11 +151,12 @@ def main():
     parser.add_argument("--candidate", type=Path, required=True)
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cpu")
     parser.add_argument("--seed", type=int)
+    parser.add_argument("--split", choices=("all", "dev", "holdout-preview"), default="all")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
     torch.set_num_threads(1)
     seed = args.seed if args.seed is not None else random.SystemRandom().randrange(2**53)
-    result = evaluate(args.task, args.candidate, args.device, seed)
+    result = evaluate(args.task, args.candidate, args.device, seed, args.split)
     if args.report:
         args.report.write_text(json.dumps(result, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     print(json.dumps({k: v for k, v in result.items() if k != "rows"}, ensure_ascii=False))

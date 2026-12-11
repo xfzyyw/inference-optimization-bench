@@ -1,0 +1,429 @@
+{
+  "task": "08_moe_combine",
+  "candidate": "wrong.py",
+  "device": "cuda",
+  "torch": "2.8.0+cu128",
+  "seed": 60499,
+  "rows": [
+    {
+      "id": "w01",
+      "split": "dev",
+      "group": "decode-sized",
+      "tokens": 1,
+      "topk": 2,
+      "width": 512,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w02",
+      "split": "holdout-preview",
+      "group": "decode-sized",
+      "tokens": 5,
+      "topk": 4,
+      "width": 1024,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w03",
+      "split": "dev",
+      "group": "decode-sized",
+      "tokens": 13,
+      "topk": 8,
+      "width": 768,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w04",
+      "split": "holdout-preview",
+      "group": "decode-sized",
+      "tokens": 32,
+      "topk": 4,
+      "width": 2048,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w05",
+      "split": "dev",
+      "group": "prefill-sized",
+      "tokens": 64,
+      "topk": 2,
+      "width": 1024,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w06",
+      "split": "holdout-preview",
+      "group": "prefill-sized",
+      "tokens": 127,
+      "topk": 4,
+      "width": 2048,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w07",
+      "split": "dev",
+      "group": "prefill-sized",
+      "tokens": 256,
+      "topk": 8,
+      "width": 1024,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w08",
+      "split": "holdout-preview",
+      "group": "prefill-sized",
+      "tokens": 384,
+      "topk": 8,
+      "width": 2048,
+      "provenance": "synthetic fixture shaped around the linked upstream operation",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    }
+  ],
+  "passed": 0,
+  "total": 80,
+  "reward": 0.0,
+  "gpu": "NVIDIA GeForce RTX 3050 Ti Laptop GPU"
+}

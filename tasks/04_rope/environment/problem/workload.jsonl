@@ -1,0 +1,8 @@
+{"id": "w01", "split": "dev", "group": "decode-sized", "tokens": 1, "q_heads": 8, "kv_heads": 2, "width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w02", "split": "holdout-preview", "group": "decode-sized", "tokens": 4, "q_heads": 16, "kv_heads": 4, "width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w03", "split": "dev", "group": "decode-sized", "tokens": 13, "q_heads": 8, "kv_heads": 2, "width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w04", "split": "holdout-preview", "group": "decode-sized", "tokens": 32, "q_heads": 16, "kv_heads": 4, "width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w05", "split": "dev", "group": "prefill-sized", "tokens": 64, "q_heads": 16, "kv_heads": 4, "width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w06", "split": "holdout-preview", "group": "prefill-sized", "tokens": 129, "q_heads": 8, "kv_heads": 2, "width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w07", "split": "dev", "group": "prefill-sized", "tokens": 256, "q_heads": 16, "kv_heads": 4, "width": 64, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w08", "split": "holdout-preview", "group": "prefill-sized", "tokens": 512, "q_heads": 16, "kv_heads": 4, "width": 128, "provenance": "synthetic fixture shaped around the linked upstream operation"}

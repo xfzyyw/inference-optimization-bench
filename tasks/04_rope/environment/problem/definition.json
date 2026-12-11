@@ -1,0 +1,81 @@
+{
+  "name": "Q/K 旋转位置编码",
+  "source": "https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/model_executor/layers/rotary_embedding/base.py",
+  "contract": "`run(q, k, positions, cos_cache, sin_cache)` 返回 `(q_rot, k_rot)`。q、k 为 FP32 [T,Hq,D]、[T,Hkv,D]，D 为偶数。positions 为 INT64 [T]，可乱序或重复；两个 FP32 表为 [P,D/2]。按位置取 c、s，每个向量的前后半段 a、b 变为 a*c-b*s、b*c+a*s。",
+  "inputs": {
+    "q": {
+      "shape": [
+        "T",
+        "Hq",
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "k": {
+      "shape": [
+        "T",
+        "Hkv",
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "positions": {
+      "shape": [
+        "T"
+      ],
+      "dtype": "int64"
+    },
+    "cos_cache": {
+      "shape": [
+        "P",
+        "D/2"
+      ],
+      "dtype": "float32"
+    },
+    "sin_cache": {
+      "shape": [
+        "P",
+        "D/2"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "q_rot": {
+      "shape": [
+        "T",
+        "Hq",
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "k_rot": {
+      "shape": [
+        "T",
+        "Hkv",
+        "D"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "input_order": [
+    "q",
+    "k",
+    "positions",
+    "cos_cache",
+    "sin_cache"
+  ],
+  "output_order": [
+    "q_rot",
+    "k_rot"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 2e-06,
+    "atol": 2e-06
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

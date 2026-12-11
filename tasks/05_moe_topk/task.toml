@@ -1,0 +1,8 @@
+version = "cpu-gpu-pilot-v0.1"
+instance_id = "05_moe_topk"
+workload_count = 8
+source = "https://docs.vllm.ai/en/v0.11.0/api/vllm/model_executor/layers/fused_moe/fused_moe.html"
+verifier = "../../tools/judge.py"
+correctness_rounds = 10
+warmup_iterations = 3
+measurement_iterations = 10

@@ -1,0 +1,8 @@
+{"id": "w01", "split": "dev", "group": "decode-sized", "tokens": 1, "topk": 2, "width": 512, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w02", "split": "holdout-preview", "group": "decode-sized", "tokens": 5, "topk": 4, "width": 1024, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w03", "split": "dev", "group": "decode-sized", "tokens": 13, "topk": 8, "width": 768, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w04", "split": "holdout-preview", "group": "decode-sized", "tokens": 32, "topk": 4, "width": 2048, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w05", "split": "dev", "group": "prefill-sized", "tokens": 64, "topk": 2, "width": 1024, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w06", "split": "holdout-preview", "group": "prefill-sized", "tokens": 127, "topk": 4, "width": 2048, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w07", "split": "dev", "group": "prefill-sized", "tokens": 256, "topk": 8, "width": 1024, "provenance": "synthetic fixture shaped around the linked upstream operation"}
+{"id": "w08", "split": "holdout-preview", "group": "prefill-sized", "tokens": 384, "topk": 8, "width": 2048, "provenance": "synthetic fixture shaped around the linked upstream operation"}

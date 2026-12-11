@@ -1,0 +1,78 @@
+{
+  "name": "VLA 动作与时间步条件 MLP",
+  "source": "https://github.com/huggingface/lerobot/blob/v0.4.3/src/lerobot/policies/smolvla/modeling_smolvla.py",
+  "contract": "`run(action, time, w1, b1, w2, b2)`，action 是已投影的 FP32 [B,L,H]，time 是已编码的 FP32 [B,H]。w1:[H,2H]，w2:[H,H]，b1/b2:[H]，均为 FP32。同一 batch item 的 L 个位置共享 time，把 action 与 time 拼接，做 Linear→SiLU→Linear，返回 FP32 [B,L,H] 单元素元组。这一段取自 SmolVLA 去噪中的条件嵌入；时间编码和动作投影在本题之外。",
+  "inputs": {
+    "action": {
+      "shape": [
+        "B",
+        "L",
+        "H"
+      ],
+      "dtype": "float32"
+    },
+    "time": {
+      "shape": [
+        "B",
+        "H"
+      ],
+      "dtype": "float32"
+    },
+    "w1": {
+      "shape": [
+        "H",
+        "2H"
+      ],
+      "dtype": "float32"
+    },
+    "b1": {
+      "shape": [
+        "H"
+      ],
+      "dtype": "float32"
+    },
+    "w2": {
+      "shape": [
+        "H",
+        "H"
+      ],
+      "dtype": "float32"
+    },
+    "b2": {
+      "shape": [
+        "H"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "out": {
+      "shape": [
+        "B",
+        "L",
+        "H"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "input_order": [
+    "action",
+    "time",
+    "w1",
+    "b1",
+    "w2",
+    "b2"
+  ],
+  "output_order": [
+    "out"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 7e-06
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

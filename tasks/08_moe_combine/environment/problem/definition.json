@@ -1,0 +1,47 @@
+{
+  "name": "MoE 专家输出加权归并",
+  "source": "https://docs.vllm.ai/en/v0.21.0/api/vllm/model_executor/layers/fused_moe/",
+  "contract": "`run(expert_outputs, weights)` 输入 FP32 [T,K,D] 和 FP32 [T,K]。返回 FP32 [T,D] 单元素元组，每个 token 沿 K 轴做加权求和。专家顺序与权重逐项对应，不重新归一化，零权重专家不贡献输出。专家本身的 FFN 在本题边界外。",
+  "inputs": {
+    "expert_outputs": {
+      "shape": [
+        "T",
+        "K",
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "weights": {
+      "shape": [
+        "T",
+        "K"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "out": {
+      "shape": [
+        "T",
+        "D"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "input_order": [
+    "expert_outputs",
+    "weights"
+  ],
+  "output_order": [
+    "out"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 0.0001,
+    "atol": 3e-06
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

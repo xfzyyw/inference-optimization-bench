@@ -1,0 +1,62 @@
+{
+  "name": "单步 GQA Decode",
+  "source": "https://docs.pytorch.org/docs/2.8/generated/torch.nn.functional.scaled_dot_product_attention.html",
+  "contract": "`run(q, k, v)` 输入 FP32 q:[B,Hq,1,D]，k/v:[B,Hkv,L,D]，Hq 是 Hkv 的整数倍。返回与 q 同形状的 FP32 单元素元组。连续的 Hq/Hkv 个 query head 共享一个 KV head。按缩放点积做注意力，所有 L 个 cache 位置均可见。",
+  "inputs": {
+    "q": {
+      "shape": [
+        "B",
+        "Hq",
+        1,
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "k": {
+      "shape": [
+        "B",
+        "Hkv",
+        "L",
+        "D"
+      ],
+      "dtype": "float32"
+    },
+    "v": {
+      "shape": [
+        "B",
+        "Hkv",
+        "L",
+        "D"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "outputs": {
+    "out": {
+      "shape": [
+        "B",
+        "Hq",
+        1,
+        "D"
+      ],
+      "dtype": "float32"
+    }
+  },
+  "input_order": [
+    "q",
+    "k",
+    "v"
+  ],
+  "output_order": [
+    "out"
+  ],
+  "inputs_are_read_only": true,
+  "return_container": "tuple",
+  "tolerance": {
+    "rtol": 0.0002,
+    "atol": 3e-06
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py",
+  "fixture": "fixture.py"
+}

@@ -11,9 +11,10 @@ from judge import ROOT, TASKS, evaluate
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--cuda", action="store_true")
+    parser.add_argument("--task", action="append", choices=TASKS, help="validate only the selected task (repeatable)")
     options = parser.parse_args()
     torch.set_num_threads(1)
-    for task in TASKS:
+    for task in options.task or TASKS:
         root = ROOT / "tasks" / task
         for device in (("cpu", "cuda") if options.cuda else ("cpu",)):
             names = ("correct", "wrong", "slow") if device == "cpu" else ("correct", "wrong")

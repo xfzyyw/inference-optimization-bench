@@ -1,0 +1,8 @@
+version = "cpu-gpu-pilot-v0.1"
+instance_id = "09_vision_patch_merger"
+workload_count = 8
+source = "https://github.com/huggingface/transformers/blob/v4.57.1/src/transformers/models/qwen2_vl/modeling_qwen2_vl.py"
+verifier = "../../tools/judge.py"
+correctness_rounds = 10
+warmup_iterations = 3
+measurement_iterations = 10
