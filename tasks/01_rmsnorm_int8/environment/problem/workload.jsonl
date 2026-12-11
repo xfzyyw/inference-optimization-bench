@@ -1,0 +1,8 @@
+{"id":"w01_t1","split":"dev","tokens":1,"hidden":2048,"group":"decode-sized","fixture":"standard","provenance":"issue #60499 token count"}
+{"id":"w02_t64","split":"dev","tokens":64,"hidden":2048,"group":"decode-sized","fixture":"varying_rows","provenance":"issue #60499 token count"}
+{"id":"w03_t128","split":"holdout-preview","tokens":128,"hidden":2048,"group":"decode-sized","fixture":"zero_row","provenance":"issue #60499 token count; added edge-case fixture"}
+{"id":"w04_t1024","split":"dev","tokens":1024,"hidden":2048,"group":"prefill-sized","fixture":"standard","provenance":"issue #60499 token count"}
+{"id":"w05_t4096","split":"holdout-preview","tokens":4096,"hidden":2048,"group":"prefill-sized","fixture":"varying_rows","provenance":"issue #60499 token count; also matches reported 8 x 512 prefill size"}
+{"id":"w06_t17","split":"holdout-preview","tokens":17,"hidden":2048,"group":"decode-sized","fixture":"outliers","provenance":"pilot-added unaligned case; not a production trace"}
+{"id":"w07_t513","split":"holdout-preview","tokens":513,"hidden":2048,"group":"prefill-sized","fixture":"outliers","provenance":"pilot-added unaligned case; not a production trace"}
+{"id":"w08_t256","split":"dev","tokens":256,"hidden":2048,"group":"intermediate","fixture":"zero_row","provenance":"pilot-added bridge and edge case; not a production trace"}

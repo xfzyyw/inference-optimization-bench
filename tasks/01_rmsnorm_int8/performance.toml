@@ -1,0 +1,33 @@
+version = "T3-RL-performance-v1.0-cpu-pilot"
+instance_id = "vllm_60499_rmsnorm_int8_cpu_v0.1"
+evidence = "cpu-control-submissions"
+
+[[results]]
+candidate = "correct.py"
+status = "correct"
+passed_rounds = 80
+total_rounds = 80
+baseline_total_us = 68218.8
+candidate_total_us = 61939.450000000004
+speedup = 1.1013788465993806
+reward = 0.09204720692829538
+report = "results/correct.json"
+
+[[results]]
+candidate = "wrong.py"
+status = "incorrect"
+passed_rounds = 10
+total_rounds = 80
+reward = 0.0
+report = "results/wrong.json"
+
+[[results]]
+candidate = "slow.py"
+status = "correct"
+passed_rounds = 80
+total_rounds = 80
+baseline_total_us = 67795.8
+candidate_total_us = 145269.60000000003
+speedup = 0.4666895207256025
+reward = 0.0
+report = "results/slow.json"

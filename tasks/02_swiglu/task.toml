@@ -1,0 +1,8 @@
+version = "cpu-gpu-pilot-v0.1"
+instance_id = "02_swiglu"
+workload_count = 8
+source = "https://github.com/vllm-project/vllm/issues/36066"
+verifier = "../../tools/judge.py"
+correctness_rounds = 10
+warmup_iterations = 3
+measurement_iterations = 10

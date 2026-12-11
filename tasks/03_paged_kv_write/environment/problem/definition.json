@@ -1,0 +1,62 @@
+{
+  "name": "分页 KV cache 非连续写入",
+  "source": "https://github.com/vllm-project/vllm/issues/56081",
+  "code": "https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/_custom_ops.py",
+  "inputs": {
+    "k": {
+      "shape": [
+        "tokens",
+        "heads",
+        128
+      ],
+      "dtype": "bfloat16"
+    },
+    "v": {
+      "shape": [
+        "tokens",
+        "heads",
+        128
+      ],
+      "dtype": "bfloat16"
+    },
+    "slots": {
+      "shape": [
+        "tokens"
+      ],
+      "dtype": "int64"
+    },
+    "k_cache": {
+      "shape": [
+        "pages",
+        16,
+        "heads",
+        128
+      ],
+      "dtype": "bfloat16"
+    },
+    "v_cache": {
+      "shape": [
+        "pages",
+        16,
+        "heads",
+        128
+      ],
+      "dtype": "bfloat16"
+    }
+  },
+  "outputs": {
+    "k_cache": {
+      "mode": "in_place"
+    },
+    "v_cache": {
+      "mode": "in_place"
+    }
+  },
+  "contract": "每个非负 slot 唯一。把该 token 的 K/V 写到各自 cache 的 [slot // 16, slot % 16]，跳过 -1。返回空元组，除目标槽外 cache 逐值保持原样，K/V 输入和映射不能改动。只评测非量化写入。",
+  "tolerance": {
+    "rtol": 0.0,
+    "atol": 0.0
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py"
+}

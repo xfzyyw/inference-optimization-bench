@@ -1,0 +1,26 @@
+{
+  "name": "residual_add_rmsnorm_dynamic_int8",
+  "op_type": "fusion",
+  "axes": {"tokens": {"type": "var"}, "hidden": {"type": "const", "value": 2048}},
+  "inputs": {
+    "x": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "residual": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "weight": {"shape": ["hidden"], "dtype": "bfloat16"},
+    "eps": {"type": "python_float", "value": 0.000001}
+  },
+  "outputs": {
+    "residual_out": {"shape": ["tokens", "hidden"], "dtype": "bfloat16"},
+    "q": {"shape": ["tokens", "hidden"], "dtype": "int8"},
+    "scale": {"shape": ["tokens", 1], "dtype": "float32"}
+  },
+  "output_order": ["residual_out", "q", "scale"],
+  "input_mutation": false,
+  "quantization": {
+    "kind": "symmetric_per_token",
+    "range": [-127, 127],
+    "rounding": "nearest_ties_to_even",
+    "all_zero_row_scale": 1.0
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py"
+}

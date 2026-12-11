@@ -1,0 +1,397 @@
+{
+  "candidate": "wrong.py",
+  "device": "cpu",
+  "torch": "2.8.0+cu128",
+  "python": "3.9.25",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu": "AMD64 Family 25 Model 80 Stepping 0, AuthenticAMD",
+  "threads": 1,
+  "seed": 60499,
+  "split": "all",
+  "correctness_rounds": 10,
+  "warmup_iterations": 3,
+  "timing_iterations": 10,
+  "workloads": [
+    {
+      "id": "w01_t1",
+      "split": "dev",
+      "tokens": 1,
+      "hidden": 2048,
+      "group": "decode-sized",
+      "fixture": "standard",
+      "provenance": "issue #60499 token count",
+      "passed_rounds": 10,
+      "failures": []
+    },
+    {
+      "id": "w02_t64",
+      "split": "dev",
+      "tokens": 64,
+      "hidden": 2048,
+      "group": "decode-sized",
+      "fixture": "varying_rows",
+      "provenance": "issue #60499 token count",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w03_t128",
+      "split": "holdout-preview",
+      "tokens": 128,
+      "hidden": 2048,
+      "group": "decode-sized",
+      "fixture": "zero_row",
+      "provenance": "issue #60499 token count; added edge-case fixture",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w04_t1024",
+      "split": "dev",
+      "tokens": 1024,
+      "hidden": 2048,
+      "group": "prefill-sized",
+      "fixture": "standard",
+      "provenance": "issue #60499 token count",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w05_t4096",
+      "split": "holdout-preview",
+      "tokens": 4096,
+      "hidden": 2048,
+      "group": "prefill-sized",
+      "fixture": "varying_rows",
+      "provenance": "issue #60499 token count; also matches reported 8 x 512 prefill size",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w06_t17",
+      "split": "holdout-preview",
+      "tokens": 17,
+      "hidden": 2048,
+      "group": "decode-sized",
+      "fixture": "outliers",
+      "provenance": "pilot-added unaligned case; not a production trace",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w07_t513",
+      "split": "holdout-preview",
+      "tokens": 513,
+      "hidden": 2048,
+      "group": "prefill-sized",
+      "fixture": "outliers",
+      "provenance": "pilot-added unaligned case; not a production trace",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    },
+    {
+      "id": "w08_t256",
+      "split": "dev",
+      "tokens": 256,
+      "hidden": 2048,
+      "group": "intermediate",
+      "fixture": "zero_row",
+      "provenance": "pilot-added bridge and edge case; not a production trace",
+      "passed_rounds": 0,
+      "failures": [
+        {
+          "round": 1,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 2,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 3,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 4,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 5,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 6,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 7,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 8,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 9,
+          "reason": "scale: value mismatch"
+        },
+        {
+          "round": 10,
+          "reason": "scale: value mismatch"
+        }
+      ]
+    }
+  ],
+  "passed_rounds": 10,
+  "total_rounds": 80,
+  "correctness_passed": false,
+  "status": "incorrect",
+  "reward": 0.0,
+  "timing_performed": false
+}

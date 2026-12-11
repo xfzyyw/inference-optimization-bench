@@ -1,0 +1,35 @@
+{
+  "validation": "passed",
+  "submissions": [
+    {
+      "candidate": "correct.py",
+      "status": "correct",
+      "passed_rounds": 80,
+      "total_rounds": 80,
+      "baseline_total_us": 68218.8,
+      "candidate_total_us": 61939.450000000004,
+      "speedup": 1.1013788465993806,
+      "reward": 0.09204720692829538
+    },
+    {
+      "candidate": "wrong.py",
+      "status": "incorrect",
+      "passed_rounds": 10,
+      "total_rounds": 80,
+      "baseline_total_us": null,
+      "candidate_total_us": null,
+      "speedup": null,
+      "reward": 0.0
+    },
+    {
+      "candidate": "slow.py",
+      "status": "correct",
+      "passed_rounds": 80,
+      "total_rounds": 80,
+      "baseline_total_us": 67795.8,
+      "candidate_total_us": 145269.60000000003,
+      "speedup": 0.4666895207256025,
+      "reward": 0.0
+    }
+  ]
+}

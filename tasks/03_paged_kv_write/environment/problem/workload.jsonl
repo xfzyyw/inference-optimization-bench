@@ -1,0 +1,8 @@
+{"id": "w01_t1", "tokens": 1, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 8, "fixture": "no_skip"}
+{"id": "w02_t17", "tokens": 17, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 8, "fixture": "with_skip"}
+{"id": "w03_t64", "tokens": 64, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 8, "fixture": "with_skip"}
+{"id": "w04_t128", "tokens": 128, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 16, "fixture": "no_skip"}
+{"id": "w05_t256", "tokens": 256, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 4, "pages": 32, "fixture": "with_skip"}
+{"id": "w06_t513", "tokens": 513, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 4, "pages": 65, "fixture": "with_skip"}
+{"id": "w07_t512", "tokens": 512, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 64, "fixture": "with_skip"}
+{"id": "w08_t1024", "tokens": 1024, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "heads": 8, "pages": 128, "fixture": "with_skip"}

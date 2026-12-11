@@ -1,0 +1,30 @@
+{
+  "name": "SwiGLU gate × up",
+  "source": "https://github.com/vllm-project/vllm/issues/36066",
+  "code": "https://github.com/vllm-project/vllm/blob/v0.28.0/vllm/model_executor/layers/activation.py",
+  "inputs": {
+    "gate_up": {
+      "shape": [
+        "tokens",
+        "2 * width"
+      ],
+      "dtype": "bfloat16"
+    }
+  },
+  "outputs": {
+    "activation": {
+      "shape": [
+        "tokens",
+        "width"
+      ],
+      "dtype": "bfloat16"
+    }
+  },
+  "contract": "沿最后一维等分 gate 和 up。计算 SiLU(gate)，先舍入到 BF16，再乘 up，返回 BF16。输入不得修改。",
+  "tolerance": {
+    "rtol": 0.008,
+    "atol": 2e-05
+  },
+  "reference": "reference.py",
+  "performance_baseline": "baseline.py"
+}

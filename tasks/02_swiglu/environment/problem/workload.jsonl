@@ -1,0 +1,8 @@
+{"id": "w01_t1", "tokens": 1, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "saturation"}
+{"id": "w02_t16", "tokens": 16, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "near_zero"}
+{"id": "w03_t64", "tokens": 64, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "row_scales"}
+{"id": "w04_t128", "tokens": 128, "group": "decode-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "standard"}
+{"id": "w05_t256", "tokens": 256, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "saturation"}
+{"id": "w06_t512", "tokens": 512, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "near_zero"}
+{"id": "w07_t1024", "tokens": 1024, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "row_scales"}
+{"id": "w08_t513", "tokens": 513, "group": "prefill-sized", "origin": "pilot fixture; token count is not a production trace", "width": 3072, "fixture": "standard"}

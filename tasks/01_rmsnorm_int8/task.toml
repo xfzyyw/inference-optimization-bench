@@ -1,0 +1,27 @@
+version = "T3-RL-v1.0"
+
+[metadata]
+instance_id = "vllm_60499_rmsnorm_int8_cpu_v0.1"
+task = "residual_add_rmsnorm_dynamic_int8"
+source_repo = "https://github.com/vllm-project/vllm"
+source_issue = "https://github.com/vllm-project/vllm/issues/60499"
+upstream_reported_version = "v0.28.0"
+stage = "internal calibration"
+
+[environment]
+device = "cpu"
+torch_threads = 1
+
+[verifier]
+entrypoint = "tests/judge.py"
+correctness_rounds = 10
+warmup_iterations = 3
+measurement_iterations = 10
+profile = "cpu-pilot"
+timing_baseline = "environment/problem/baseline.py"
+
+[other]
+target_hardware = "CPU"
+workload_count = 8
+candidate_entrypoint = "run(x, residual, weight, eps)"
+seed_policy = "fixed-seeds-for-local-validation; private-seeds-for-holdout-scoring"

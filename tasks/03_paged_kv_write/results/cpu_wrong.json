@@ -1,0 +1,428 @@
+{
+  "task": "03_paged_kv_write",
+  "candidate": "wrong.py",
+  "device": "cpu",
+  "torch": "2.8.0+cu128",
+  "seed": 60499,
+  "rows": [
+    {
+      "id": "w01_t1",
+      "tokens": 1,
+      "group": "decode-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 8,
+      "fixture": "no_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w02_t17",
+      "tokens": 17,
+      "group": "decode-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 8,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w03_t64",
+      "tokens": 64,
+      "group": "decode-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 8,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w04_t128",
+      "tokens": 128,
+      "group": "decode-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 16,
+      "fixture": "no_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w05_t256",
+      "tokens": 256,
+      "group": "prefill-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 4,
+      "pages": 32,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w06_t513",
+      "tokens": 513,
+      "group": "prefill-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 4,
+      "pages": 65,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w07_t512",
+      "tokens": 512,
+      "group": "prefill-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 64,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    },
+    {
+      "id": "w08_t1024",
+      "tokens": 1024,
+      "group": "prefill-sized",
+      "origin": "pilot fixture; token count is not a production trace",
+      "heads": 8,
+      "pages": 128,
+      "fixture": "with_skip",
+      "failures": [
+        {
+          "round": 1,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 2,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 3,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 4,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 5,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 6,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 7,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 8,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 9,
+          "error": "output or cache contents mismatch"
+        },
+        {
+          "round": 10,
+          "error": "output or cache contents mismatch"
+        }
+      ],
+      "passed_rounds": 0
+    }
+  ],
+  "passed": 0,
+  "total": 80,
+  "reward": 0.0
+}
